@@ -34,21 +34,19 @@ app.post("/menu", (req, res) => {
   // Validate input
   if (!name || !price) {
     return res.status(400).json({ message: "Name and price are required" });
-    s;
   }
-});
 
-// PUT /menu/:id
-const newMenu = {
-  id: menu.length + 1,
-  name: name,
-  price: price,
-};
-menu.push(newMenu);
-res.status(201).json({
+  const newMenu = {
+    id: menu.length + 1,
+    name: name,
+    price: price,
+  };
+  menu.push(newMenu);
+  res.status(201).json({
     message: "Menu item added successfully",
     data: newMenu,
-})
+  });
+});
 //Start Server
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
