@@ -47,6 +47,12 @@ app.post("/menu", (req, res) => {
     data: newMenu,
   });
 });
+
+// DELETE /menu/:id
+app.delete("/menu/:id", (req, res) => {
+  const id = parseInt(req.params.id);
+  const menuExist = menu.some((item) => item.id === id);
+});
 //Start Server
 app.listen(PORT, () => {
   console.log(`Server running at http://localhost:${PORT}`);
