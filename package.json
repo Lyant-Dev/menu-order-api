@@ -9,8 +9,16 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "express": "^5.3.0"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lyant-Dev/menu-order-api.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Lyant-Dev/menu-order-api/issues"
+  },
+  "homepage": "https://github.com/Lyant-Dev/menu-order-api#readme"
 }

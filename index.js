@@ -1,35 +1,30 @@
-const http = require("node:http");
+import express from "express";
 
-// Menu data
+const app = express();
+const port = 3000;
+
 const menu = [
   {
     id: 1,
-    name: "Karamiso Ramen",
-    price: 13.99,
+    nama: "Nasi Goreng Kampung",
+    harga: "Rp40000",
   },
   {
     id: 2,
-    name: "Double Cheese Burger",
-    price: 13.99,
+    nama: "Mie Ayam",
+    harga: "Rp42000",
   },
   {
     id: 3,
-    name: "Veggie Delight",
-    price: 12.99,
+    nama: "Tumis Udang",
+    harga: "Rp32000",
   },
 ];
 
-// Create a local server to receive requests
-const server = http.createServer((req, res) => {
-  if (req.url === "/menu" && req.method === "GET") {
-    res.writeHead(200, { "Content-Type": "application/json" });
-    res.end(JSON.stringify(menu));
-  } else {
-    res.writeHead(404, { "Content-Type": "application/json" });
-    res.end(JSON.stringify({ message: "Endpoint not found" }));
-  }
+app.get("/menu", (req, res) => {
+  res.status(200).json(menu);
 });
 
-server.listen(3000, () => {
-  console.log("Server is running on http://localhost:3000");
+app.listen(3000, () => {
+  console.log("Server is running on port 3000");
 });
