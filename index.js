@@ -2,6 +2,7 @@ import express from "express";
 
 const app = express();
 const port = 3000;
+app.use(express.json());
 
 const menu = [
   {
@@ -30,13 +31,41 @@ app.get("/menu/:id", (req, res) => {
   const menuId = menu.find((item) => item.id === id);
 
   if (!menuId) {
-    return res.status(400).json({
+    return res.status(404).json({
       message: "Menu tidak ditemukan",
     });
   }
   res.status(200).json(menuId);
 });
 
+app.post("/menu/", (req, res) => {
+  const { nama, harga } = req.body;
+
+  if (
+    typeof nama !== "string" ||
+    nama.trim() === "" ||
+    typeof harga !== "number" ||
+    !Number.isFinite(harga) ||
+    harga <= 0
+  ) {
+    res.status(400).json({
+      message: "Data menu tidak valid",
+    });
+  }
+
+  const newId = Math.max(...menu.map((item) => item.id)) + 1;
+  const newMenu = {
+    id: newId,
+    nama: nama.trim(),
+    harga,
+  };
+  menu.push(newMenu);
+
+  return res.status(201).json({
+    message: "Menu baru ditambahkan!",
+    data: newMenu,
+  });
+});
 app.listen(3000, () => {
   console.log("Server is running on port 3000");
 });
