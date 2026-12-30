@@ -8,17 +8,17 @@ const menu = [
   {
     id: 1,
     nama: "Nasi Goreng Kampung",
-    harga: "Rp40000",
+    harga: 40000,
   },
   {
     id: 2,
     nama: "Mie Ayam",
-    harga: "Rp42000",
+    harga: 42000,
   },
   {
     id: 3,
     nama: "Tumis Udang",
-    harga: "Rp32000",
+    harga: 32000,
   },
 ];
 
@@ -41,6 +41,11 @@ app.get("/menu/:id", (req, res) => {
 app.post("/menu/", (req, res) => {
   const { nama, harga } = req.body;
 
+  if (!req.body || typeof req.body !== "object" || Array.isArray(req.body)) {
+    return res.status(400).json({
+      message: "Request body tidak valid",
+    });
+  }
   if (
     typeof nama !== "string" ||
     nama.trim() === "" ||
@@ -48,7 +53,7 @@ app.post("/menu/", (req, res) => {
     !Number.isFinite(harga) ||
     harga <= 0
   ) {
-    res.status(400).json({
+    return res.status(400).json({
       message: "Data menu tidak valid",
     });
   }
