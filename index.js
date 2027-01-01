@@ -22,10 +22,12 @@ const menu = [
   },
 ];
 
+// GET /menu
 app.get("/menu", (req, res) => {
   res.status(200).json(menu);
 });
 
+// GET /menu/:id
 app.get("/menu/:id", (req, res) => {
   const id = Number(req.params.id);
   const menuId = menu.find((item) => item.id === id);
@@ -38,6 +40,7 @@ app.get("/menu/:id", (req, res) => {
   res.status(200).json(menuId);
 });
 
+// POST /menu
 app.post("/menu/", (req, res) => {
   const { nama, harga } = req.body;
 
@@ -71,6 +74,25 @@ app.post("/menu/", (req, res) => {
     data: newMenu,
   });
 });
+
+// DELETE /menu/:id
+app.delete("/menu/:id", (req, res) => {
+  const id = Number(req.params.id);
+  const index = menu.findIndex((item) => item.id === id);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    return res.status(404).json({
+      message: "ID menu tidak valid",
+    });
+  }
+
+  if (index === -1) {
+    return res.status(404).json({
+      message: "Menu tidak ditemukan",
+    });
+  }
+});
+
 app.listen(3000, () => {
   console.log("Server is running on port 3000");
 });
